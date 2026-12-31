@@ -3,70 +3,50 @@
 import {
   Bag,
   Heart,
+  InstagramLogo,
   List,
   MagnifyingGlass,
+  WhatsappLogo,
   X,
 } from "@phosphor-icons/react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand-logo";
 import { useStore } from "@/components/providers/store-provider";
-import { getWhatsAppNumber } from "@/lib/whatsapp";
+import { getInstagramUrl, SITE_CONFIG } from "@/lib/site";
+import { buildDirectWhatsAppUrl } from "@/lib/whatsapp";
 
 const navigation = [
   { href: "/", label: "Início" },
   { href: "/catalogo", label: "Catálogo" },
-  { href: "/#avaliacoes", label: "Avaliações" },
-  { href: "/#localizacao", label: "Localização" },
+  { href: "/#semijoias", label: "Semijoias" },
+  { href: "/#duvidas", label: "Dúvidas" },
+  { href: "/#localizacao", label: "Contato" },
 ];
-
-function SocialIconLink({
-  href,
-  label,
-  src,
-}: {
-  href: string;
-  label: string;
-  src: string;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-surface bg-surface shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-primary-soft"
-      aria-label={label}
-    >
-      <Image
-        src={src}
-        alt=""
-        fill
-        sizes="44px"
-        loading="eager"
-        className="object-cover"
-      />
-    </a>
-  );
-}
 
 function UtilityLink({
   href,
   label,
   count,
   children,
+  className = "",
 }: {
   href: string;
   label: string;
   count?: number;
   children: React.ReactNode;
+  className?: string;
 }) {
   return (
-    <Link href={href} className="icon-button relative" aria-label={label}>
+    <Link
+      href={href}
+      className={`icon-button relative ${className}`}
+      aria-label={label}
+    >
       {children}
       {!!count && (
-        <span className="absolute -right-0.5 -top-0.5 flex min-h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[0.6rem] font-bold leading-none text-white">
+        <span className="absolute right-0.5 top-0.5 flex min-h-[1.05rem] min-w-[1.05rem] items-center justify-center rounded-full bg-primary px-1 text-[0.6rem] font-bold leading-none text-white">
           {count}
         </span>
       )}
@@ -78,24 +58,42 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const { cartCount, favorites } = useStore();
+  const instagramUrl = getInstagramUrl();
+  const whatsappUrl = buildDirectWhatsAppUrl();
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
 
   return (
     <>
       <div className="bg-primary text-white">
-        <div className="shell flex min-h-11 items-center justify-center">
-          <p className="text-[0.68rem] font-semibold tracking-wide sm:text-xs">
-            <span className="sm:hidden">Pedidos pelo WhatsApp</span>
+        <div className="shell flex min-h-9 items-center justify-center text-center sm:min-h-10">
+          <p className="text-[0.68rem] font-medium tracking-[0.04em] sm:text-xs">
+            <span className="sm:hidden">
+              Atendimento direto pelo WhatsApp · {SITE_CONFIG.city}
+            </span>
             <span className="hidden sm:inline">
-              Projeto demonstrativo - pedidos pelo WhatsApp
+              Vestidos fluidos, alfaiataria leve e semijoias · Pedidos pelo WhatsApp em {SITE_CONFIG.regionLabel}
             </span>
           </p>
         </div>
       </div>
+
       <header className="sticky top-0 z-40 border-b border-border/80 bg-canvas/95 backdrop-blur-md">
-        <div className="shell flex h-16 items-center justify-between gap-4 lg:h-20">
+        <div className="shell flex h-16 items-center justify-between gap-3 md:h-[4.5rem] lg:h-20">
           <BrandLogo />
 
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Principal">
+          {/* Visível já no tablet retrato (md+) para aproveitar a largura sem forçar hambúrguer */}
+          <nav
+            className="hidden items-center gap-5 md:flex lg:gap-7"
+            aria-label="Principal"
+          >
             {navigation.map((item) => {
               const active =
                 item.href === "/"
@@ -105,7 +103,7 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`nav-link ${active ? "nav-link-active" : ""}`}
+                  className={`nav-link whitespace-nowrap ${active ? "nav-link-active" : ""}`}
                 >
                   {item.label}
                 </Link>
@@ -113,67 +111,64 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <div className="flex items-center gap-1">
-            <div
-              className="flex items-center gap-1"
-              aria-label="Redes sociais e contato"
+          {/* mobile: Logo · Busca · Sacola · Menu (limpo e editorial, sem ícones neon) */}
+          <div className="flex items-center gap-0.5 sm:gap-1">
+            <UtilityLink href="/catalogo#busca-catalogo" label="Buscar produtos">
+              <MagnifyingGlass size={21} aria-hidden="true" />
+            </UtilityLink>
+            <UtilityLink
+              href="/favoritos"
+              label={`${favorites.length} produtos favoritos`}
+              count={favorites.length}
+              className="hidden sm:inline-flex"
             >
-              <SocialIconLink
-                href="https://www.instagram.com/"
-                label="Abrir Instagram"
-                src="/icon-instagram.jpg"
-              />
-              <SocialIconLink
-                href={`https://wa.me/${getWhatsAppNumber()}`}
-                label="Conversar com a VPP Store pelo WhatsApp"
-                src="/whatsapp-icon.jpg"
-              />
-            </div>
-            <div className="hidden items-center gap-1 sm:flex">
-              <UtilityLink href="/catalogo" label="Buscar produtos">
-                <MagnifyingGlass size={20} aria-hidden="true" />
-              </UtilityLink>
-              <UtilityLink
-                href="/favoritos"
-                label={`${favorites.length} produtos favoritos`}
-                count={favorites.length}
-              >
-                <Heart size={20} aria-hidden="true" />
-              </UtilityLink>
-            </div>
+              <Heart size={21} aria-hidden="true" />
+            </UtilityLink>
             <UtilityLink
               href="/carrinho"
               label={`${cartCount} itens no carrinho`}
               count={cartCount}
             >
-              <Bag size={20} aria-hidden="true" />
+              <Bag size={21} aria-hidden="true" />
             </UtilityLink>
+            {instagramUrl && (
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="icon-button hidden lg:inline-flex"
+                aria-label={`Instagram de ${SITE_CONFIG.name}`}
+              >
+                <InstagramLogo size={21} aria-hidden="true" />
+              </a>
+            )}
             <button
               type="button"
-              className="icon-button lg:hidden"
+              className="icon-button md:hidden"
               onClick={() => setIsOpen((open) => !open)}
               aria-expanded={isOpen}
               aria-controls="mobile-navigation"
               aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
             >
-              {isOpen ? <X size={22} /> : <List size={22} />}
+              {isOpen ? <X size={23} /> : <List size={23} />}
             </button>
           </div>
         </div>
 
+        {/* Drawer mobile */}
         {isOpen && (
           <nav
             id="mobile-navigation"
-            className="border-t border-border bg-surface px-4 py-4 lg:hidden"
+            className="border-t border-border bg-canvas px-4 pb-6 pt-2 shadow-[0_18px_40px_rgba(33,30,27,0.1)] md:hidden"
             aria-label="Principal mobile"
           >
-            <div className="mx-auto flex max-w-7xl flex-col">
+            <div className="mx-auto flex max-w-xl flex-col">
               {navigation.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="border-b border-border/70 py-4 text-sm font-semibold text-ink last:border-0"
+                  className="flex min-h-12 items-center justify-between border-b border-border/70 py-3 font-display text-2xl font-medium text-ink transition hover:text-primary"
                 >
                   {item.label}
                 </Link>
@@ -181,10 +176,40 @@ export function SiteHeader() {
               <Link
                 href="/favoritos"
                 onClick={() => setIsOpen(false)}
-                className="border-b border-border/70 py-4 text-sm font-semibold text-ink last:border-0 sm:hidden"
+                className="flex min-h-12 items-center justify-between border-b border-border/70 py-3 font-display text-2xl font-medium text-ink transition hover:text-primary"
               >
-                Favoritos
+                <span>Favoritos</span>
+                {favorites.length > 0 && (
+                  <span className="rounded-full bg-primary-soft px-2.5 py-0.5 font-sans text-xs font-bold text-primary">
+                    {favorites.length}
+                  </span>
+                )}
               </Link>
+
+              <div className="mt-5 flex flex-col gap-2.5">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpen(false)}
+                  className="btn-primary flex w-full gap-2"
+                >
+                  <WhatsappLogo size={20} weight="fill" aria-hidden="true" />
+                  Chamar no WhatsApp
+                </a>
+                {instagramUrl && (
+                  <a
+                    href={instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setIsOpen(false)}
+                    className="btn-secondary flex w-full gap-2"
+                  >
+                    <InstagramLogo size={20} aria-hidden="true" />
+                    @{SITE_CONFIG.instagramHandle}
+                  </a>
+                )}
+              </div>
             </div>
           </nav>
         )}

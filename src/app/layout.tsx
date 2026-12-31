@@ -5,7 +5,7 @@ import { FloatingActions } from "@/components/layout/floating-actions";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { StoreProvider } from "@/components/providers/store-provider";
-import { getSiteUrl } from "@/lib/site";
+import { getSiteUrl, SITE_CONFIG } from "@/lib/site";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -17,6 +17,7 @@ const manrope = Manrope({
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
+  style: ["normal", "italic"],
   weight: ["500", "600", "700"],
   display: "swap",
 });
@@ -26,39 +27,40 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "VPP Store | Moda feminina para dias reais",
-    template: "%s | VPP Store",
+    default: `${SITE_CONFIG.name} | Vestidos, moda feminina e semijoias`,
+    template: `%s | ${SITE_CONFIG.name}`,
   },
-  description:
-    "Moda feminina contemporânea com peças versáteis, compra simples e atendimento pelo WhatsApp.",
-  applicationName: "VPP Store",
+  description: SITE_CONFIG.description,
+  applicationName: SITE_CONFIG.name,
   keywords: [
     "moda feminina",
-    "roupas femininas",
-    "vestidos",
-    "alfaiataria feminina",
-    "VPP Store",
+    "vestidos longos e midi",
+    "semijoias e acessórios",
+    "roupas leves",
+    "moda em Penedo",
+    SITE_CONFIG.name,
   ],
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    siteName: "VPP Store",
-    title: "VPP Store | Moda feminina para dias reais",
-    description:
-      "Peças versáteis, conforto e compra simples com atendimento pelo WhatsApp.",
-    images: [{ url: "/images/hero-vpp-store.png", width: 1024, height: 1536 }],
+    siteName: SITE_CONFIG.name,
+    title: `${SITE_CONFIG.name} | ${SITE_CONFIG.tagline}`,
+    description: SITE_CONFIG.description,
+    images: [{ url: "/images/hero-vpp-store.webp", width: 1080, height: 1620 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "VPP Store",
-    description: "Moda feminina para dias reais.",
-    images: ["/images/hero-vpp-store.png"],
+    title: SITE_CONFIG.name,
+    description: SITE_CONFIG.tagline,
+    images: ["/images/hero-vpp-store.webp"],
   },
 };
 
 export const viewport: Viewport = {
   colorScheme: "light",
   themeColor: "#FCFAF7",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

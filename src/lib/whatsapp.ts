@@ -1,12 +1,16 @@
-import type { CartItem, Product } from "@/types/product";
 import { formatCurrency } from "@/lib/format";
-
-const DEMO_WHATSAPP_NUMBER = "5524992087767";
+import { SITE_CONFIG } from "@/lib/site";
+import type { CartItem, Product } from "@/types/product";
 
 export function getWhatsAppNumber() {
-  return (
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? DEMO_WHATSAPP_NUMBER
-  ).replace(/\D/g, "");
+  return SITE_CONFIG.whatsappNumber;
+}
+
+export function buildDirectWhatsAppUrl(
+  message = `Olá, ${SITE_CONFIG.name}! Vim pelo site e gostaria de tirar uma dúvida sobre as peças.`,
+  phone = getWhatsAppNumber(),
+) {
+  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
 
 export function buildOrderMessage(cart: CartItem[], products: Product[]) {
@@ -27,7 +31,7 @@ export function buildOrderMessage(cart: CartItem[], products: Product[]) {
   }, 0);
 
   return [
-    "Olá, VPP Store! Gostaria de finalizar este pedido:",
+    `Olá, ${SITE_CONFIG.name}! Gostaria de finalizar este pedido:`,
     "",
     ...lines,
     "",

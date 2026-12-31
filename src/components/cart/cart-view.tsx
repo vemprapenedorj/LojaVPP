@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  Minus,
-  Plus,
-  Trash,
-  WhatsappLogo,
-} from "@phosphor-icons/react";
+import { Minus, Plus, Trash, WhatsappLogo } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
 import { EmptyState } from "@/components/empty-state";
@@ -15,13 +10,7 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import type { Product } from "@/types/product";
 
 export function CartView({ products }: { products: Product[] }) {
-  const {
-    cart,
-    clearCart,
-    isHydrated,
-    removeFromCart,
-    setQuantity,
-  } = useStore();
+  const { cart, clearCart, isHydrated, removeFromCart, setQuantity } = useStore();
   const productMap = new Map(products.map((product) => [product.id, product]));
   const items = cart.flatMap((item) => {
     const product = productMap.get(item.productId);
@@ -45,7 +34,7 @@ export function CartView({ products }: { products: Product[] }) {
     return (
       <EmptyState
         title="Seu carrinho está vazio"
-        description="Escolha suas peças, selecione os tamanhos e volte aqui para enviar o pedido pelo WhatsApp."
+        description="Escolha suas peças, selecione o tamanho e volte aqui para enviar o resumo pelo WhatsApp."
       />
     );
   }
@@ -55,7 +44,7 @@ export function CartView({ products }: { products: Product[] }) {
       <section aria-labelledby="itens-carrinho" className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 id="itens-carrinho" className="text-sm font-bold text-ink">
-            Itens selecionados
+            Itens selecionados ({items.length})
           </h2>
           <button
             type="button"
@@ -69,7 +58,7 @@ export function CartView({ products }: { products: Product[] }) {
         {items.map(({ item, product }) => (
           <article
             key={`${item.productId}-${item.size}`}
-            className="grid grid-cols-[6rem_1fr] gap-4 rounded-xl border border-border bg-surface p-3 sm:grid-cols-[7.5rem_1fr_auto] sm:p-4"
+            className="grid grid-cols-[5.75rem_1fr] gap-3.5 rounded-xl border border-border bg-surface p-3 sm:grid-cols-[7.5rem_1fr_auto] sm:gap-4 sm:p-4"
           >
             <Link href={`/produto/${product.slug}`} className="row-span-2 sm:row-span-1">
               <Image
@@ -77,7 +66,7 @@ export function CartView({ products }: { products: Product[] }) {
                 alt={product.imageAlt}
                 width={160}
                 height={214}
-                className="aspect-[3/4] w-full rounded-lg object-cover"
+                className="aspect-[3/4] w-full rounded-lg object-cover object-[center_18%]"
               />
             </Link>
 
@@ -90,13 +79,13 @@ export function CartView({ products }: { products: Product[] }) {
                   {product.name}
                 </h3>
               </Link>
-              <p className="mt-2 text-xs text-muted">Tamanho: {item.size}</p>
-              <strong className="mt-3 block text-sm text-ink">
+              <p className="mt-1.5 text-xs text-muted">Tamanho: {item.size}</p>
+              <strong className="mt-2.5 block text-sm text-ink">
                 {formatCurrency(product.price)}
               </strong>
             </div>
 
-            <div className="col-start-2 flex items-end justify-between gap-4 sm:col-auto sm:flex-col sm:items-end">
+            <div className="col-start-2 flex items-center justify-between gap-3 sm:col-auto sm:flex-col sm:items-end sm:justify-between">
               <button
                 type="button"
                 onClick={() => removeFromCart(product.id, item.size)}
@@ -109,10 +98,8 @@ export function CartView({ products }: { products: Product[] }) {
               <div className="flex items-center rounded-full border border-border bg-canvas">
                 <button
                   type="button"
-                  onClick={() =>
-                    setQuantity(product.id, item.size, item.quantity - 1)
-                  }
-                  className="icon-button h-10 w-10"
+                  onClick={() => setQuantity(product.id, item.size, item.quantity - 1)}
+                  className="flex h-11 w-11 items-center justify-center rounded-full text-ink transition hover:bg-surface-muted"
                   aria-label={`Diminuir quantidade de ${product.name}`}
                 >
                   <Minus size={16} />
@@ -122,10 +109,8 @@ export function CartView({ products }: { products: Product[] }) {
                 </span>
                 <button
                   type="button"
-                  onClick={() =>
-                    setQuantity(product.id, item.size, item.quantity + 1)
-                  }
-                  className="icon-button h-10 w-10"
+                  onClick={() => setQuantity(product.id, item.size, item.quantity + 1)}
+                  className="flex h-11 w-11 items-center justify-center rounded-full text-ink transition hover:bg-surface-muted"
                   aria-label={`Aumentar quantidade de ${product.name}`}
                 >
                   <Plus size={16} />
@@ -136,8 +121,11 @@ export function CartView({ products }: { products: Product[] }) {
         ))}
       </section>
 
-      <aside className="sticky top-28 rounded-xl border border-border bg-surface p-6" aria-labelledby="resumo-title">
-        <p className="eyebrow">Proximo passo</p>
+      <aside
+        className="sticky top-28 rounded-2xl border border-border bg-surface p-6"
+        aria-labelledby="resumo-title"
+      >
+        <p className="eyebrow">Próximo passo</p>
         <h2 id="resumo-title" className="mt-2 font-display text-3xl font-semibold text-ink">
           Resumo do pedido
         </h2>
@@ -148,7 +136,7 @@ export function CartView({ products }: { products: Product[] }) {
           </div>
           <div className="flex justify-between gap-4">
             <dt className="text-body">Entrega</dt>
-            <dd className="text-right text-muted">A combinar</dd>
+            <dd className="text-right text-muted">A combinar no atendimento</dd>
           </div>
           <div className="flex justify-between gap-4 border-t border-border pt-4">
             <dt className="font-bold text-ink">Total parcial</dt>
@@ -159,18 +147,18 @@ export function CartView({ products }: { products: Product[] }) {
         <a
           href={buildWhatsAppUrl(cart, products)}
           target="_blank"
-          rel="noreferrer"
-          className="mt-7 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-success px-5 text-sm font-bold text-white transition hover:brightness-90"
+          rel="noopener noreferrer"
+          className="mt-7 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-success px-5 text-sm font-bold text-white transition hover:brightness-95"
         >
           <WhatsappLogo size={21} weight="fill" />
           Finalizar no WhatsApp
         </a>
         <p className="mt-4 text-center text-xs leading-5 text-muted">
-          O WhatsApp abrirá com produtos, tamanhos, quantidades e total preenchidos.
+          O WhatsApp abre com peças, tamanhos, quantidades e valor prontinhos.
         </p>
-        <div className="mt-5 rounded-lg bg-canvas p-4 text-xs leading-5 text-body">
-          Este e um ambiente demonstrativo. Confirme disponibilidade, entrega,
-          pagamento e política de troca no atendimento.
+        <div className="mt-5 rounded-xl bg-canvas p-4 text-xs leading-5 text-body">
+          Confirmamos disponibilidade, prazo de entrega e forma de pagamento
+          diretamente com você na conversa.
         </div>
       </aside>
     </div>

@@ -1,7 +1,7 @@
 ---
-version: alpha
+version: 2.0
 name: VPP Store
-description: E-commerce editorial de moda feminina com atmosfera acolhedora, produto em primeiro plano e conversao sem agressividade visual.
+description: E-commerce editorial romântico de moda feminina, vestidos fluidos e semijoias (Direção A inspirada em POSSE), mobile-first para celular e tablet, com conversão acolhedora via WhatsApp.
 colors:
   primary: "#173E36"
   primary-hover: "#0F2D27"
@@ -14,46 +14,46 @@ colors:
   surface-muted: "#F5F1EC"
   ink: "#211E1B"
   body: "#514C47"
-  muted: "#756E67"
+  muted: "#6B645D"
   border: "#E7E0D8"
   white: "#FFFFFF"
   rating: "#B5792F"
-  success: "#356C55"
+  success: "#2E6A4E"
   error: "#A83E3E"
 typography:
   display-xl:
     fontFamily: "Cormorant Garamond, Georgia, serif"
-    fontSize: 72px
-    fontWeight: 600
-    lineHeight: 0.98
-    letterSpacing: -0.03em
+    fontSize: 80px
+    fontWeight: 500
+    lineHeight: 0.94
+    letterSpacing: -0.035em
   display-lg:
     fontFamily: "Cormorant Garamond, Georgia, serif"
     fontSize: 56px
-    fontWeight: 600
-    lineHeight: 1.02
+    fontWeight: 500
+    lineHeight: 1.0
     letterSpacing: -0.025em
   headline-lg:
     fontFamily: "Cormorant Garamond, Georgia, serif"
-    fontSize: 40px
-    fontWeight: 600
-    lineHeight: 1.08
+    fontSize: 44px
+    fontWeight: 500
+    lineHeight: 1.04
     letterSpacing: -0.02em
   headline-md:
     fontFamily: "Cormorant Garamond, Georgia, serif"
     fontSize: 32px
     fontWeight: 600
-    lineHeight: 1.12
+    lineHeight: 1.1
     letterSpacing: -0.015em
   title-lg:
     fontFamily: "Manrope, Inter, sans-serif"
-    fontSize: 20px
+    fontSize: 19px
     fontWeight: 600
     lineHeight: 1.35
     letterSpacing: -0.01em
   title-md:
     fontFamily: "Manrope, Inter, sans-serif"
-    fontSize: 16px
+    fontSize: 15px
     fontWeight: 600
     lineHeight: 1.4
     letterSpacing: -0.005em
@@ -83,15 +83,15 @@ typography:
     letterSpacing: 0.01em
   label-sm:
     fontFamily: "Manrope, Inter, sans-serif"
-    fontSize: 12px
+    fontSize: 11px
     fontWeight: 700
     lineHeight: 1.3
-    letterSpacing: 0.08em
+    letterSpacing: 0.14em
 rounded:
   none: 0px
   sm: 6px
   md: 12px
-  lg: 18px
+  lg: 20px
   xl: 28px
   full: 9999px
 spacing:
@@ -102,16 +102,16 @@ spacing:
   lg: 24px
   xl: 32px
   xxl: 48px
-  section-sm: 64px
-  section: 96px
-  section-lg: 128px
+  section-sm: 56px
+  section: 88px
+  section-lg: 112px
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.white}"
     typography: "{typography.label-md}"
     rounded: "{rounded.full}"
-    padding: 14px 24px
+    padding: 14px 26px
     height: 48px
   button-primary-hover:
     backgroundColor: "{colors.primary-hover}"
@@ -133,7 +133,7 @@ components:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
-    padding: 12px
+    padding: 10px
   category-card:
     backgroundColor: "{colors.surface-muted}"
     textColor: "{colors.ink}"
@@ -141,152 +141,101 @@ components:
   text-input:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    typography: "{typography.body-sm}"
+    typography: "{typography.body-md}"
     rounded: "{rounded.full}"
     padding: 13px 18px
     height: 48px
 ---
 
-# VPP Store
+# VPP Store — Direção A (Editorial Romântico & Mobile-First)
 
 ## Overview
 
-Sistema visual-base para uma loja de moda feminina contemporanea. A direcao combina a leveza editorial e a fotografia natural das referencias com uma estrutura de e-commerce clara e confiavel. A personalidade deve parecer elegante, serena, humana e acessivel — nunca luxuosa de forma fria nem promocional em excesso.
+Vitrine digital de moda feminina, vestidos fluidos e semijoias com estética editorial acolhedora (referência de ritmo, protagonismo serifado e respiro inspirada em **POSSE**), mantendo 100% da paleta e identidade própria da loja. Projetada primeiro para **celular (`360–430px`) e tablet (`768–1024px`)**, onde acontece a maior parte da descoberta e dos pedidos via WhatsApp.
 
-As imagens de referencia orientam composicao, ritmo e hierarquia. Nao reutilizar os nomes Umora ou Velora, seus logotipos, slogans, textos, fotografias, ilustracoes botanicas ou a disposicao exata de qualquer tela.
-
-Publico principal: mulheres adultas interessadas em pecas versateis, femininas e confortaveis, com uma experiencia de compra simples e segura.
+Todos os dados configuráveis de marca (nome, WhatsApp, Instagram opcional, cidade/endereço e horários) vivem em `src/lib/site.ts` para facilitar a troca quando a marca ganhar seu nome e `@` definitivos.
 
 ## Colors
 
-- **Primary / Verde Floresta (`#173E36`)**: botoes principais, links ativos, faixa de prova social e rodape. Deve concentrar a acao.
-- **Secondary / Salvia (`#A7AD91`)**: fundos de apoio, etiquetas suaves e detalhes editoriais.
-- **Accent / Terracota (`#C9876C`)**: pequenos destaques, selos de novidade e detalhes sazonais; nunca competir com o CTA.
-- **Accent Soft / Rosa Argila (`#E9CBC2`)**: formas de fundo e blocos editoriais discretos.
-- **Canvas / Marfim Claro (`#FCFAF7`)**: fundo principal luminoso, com calor suficiente para nao parecer branco hospitalar.
-- **Surface (`#FFFFFF`)**: cards, formularios e areas que precisam se separar do canvas.
-- **Ink (`#211E1B`)**: titulos e texto de maior contraste.
-- **Body (`#514C47`)** e **Muted (`#756E67`)**: textos corridos e metadados.
-- **Border (`#E7E0D8`)**: divisores e contornos de baixa intensidade.
+- **Canvas / Marfim Claro (`#FCFAF7`)**: fundo principal luminoso e quente. Sempre tema claro.
+- **Primary / Verde Floresta (`#173E36`)**: CTAs principais, faixa editorial de benefícios, selo WhatsApp refinado e rodapé.
+- **Secondary / Sálvia (`#A7AD91`)**: apoio suave e composições editoriais.
+- **Accent / Terracota (`#C9876C`)**: detalhes sutis e destaques sazonais.
+- **Accent Soft / Rosa Argila (`#E9CBC2`)**: bloco editorial suave (como a jornada de compra).
+- **Surface (`#FFFFFF`)** e **Surface Muted (`#F5F1EC`)**: respiro entre seções e fundo de fotografia.
+- **Ink (`#211E1B`)**, **Body (`#514C47`)**, **Muted (`#6B645D`)**: contraste WCAG AA garantido.
 
-O storefront usa apenas tema claro. Nao alternar automaticamente para fundos grafite ou pretos conforme a preferencia do dispositivo.
-
-Regra de proporcao: 70% neutros quentes, 20% verde/salvia e no maximo 10% terracota/rosa. Manter contraste WCAG AA para texto e controles.
+Proporção: 70% neutros quentes, 20% verde/sálvia e até 10% terracota/rosa.
 
 ## Typography
 
-Usar **Cormorant Garamond** para chamadas editoriais e titulos de secao. Usar **Manrope** para navegacao, precos, descricoes, formularios e controles. Ambas sao fontes abertas e substituem as tipografias proprietarias sugeridas pelas referencias.
-
-- Desktop hero: `{typography.display-xl}`; reduzir para 48px em tablet e 42px em mobile.
-- Titulos de secao: `{typography.headline-lg}` ou `{typography.headline-md}`.
-- Nome de produto: `{typography.title-md}`.
-- Preco: 15–16px / 700 em Manrope; preco anterior em muted com tachado.
-- Etiquetas: `{typography.label-sm}`, caixa alta apenas para microcopy curta.
-- Corpo: `{typography.body-md}`; evitar linhas maiores que 68 caracteres.
+- **Cormorant Garamond** (pesos 500, 600, 700, itálico editorial opcional) para headlines, títulos de seção e história da marca.
+- **Manrope** para interface, preços, descrições, filtros e CTAs.
+- **Prevenção de zoom no iOS Safari:** todos os `<input>`, `<select>` e `<textarea>` usam `16px` (`text-base md:text-sm`) no mobile.
 
 ## Layout
 
-- Grid desktop de 12 colunas, `max-width: 1280px`, gutters de 32px.
-- Tablet: 8 colunas, gutters de 24px. Mobile: 4 colunas, gutters de 16px.
-- Cabecalho: 80px desktop, 64px mobile; logo a esquerda, navegacao central e utilitarios a direita.
-- Hero desktop: divisao 5/7 entre conteudo e fotografia; altura recomendada de 620–680px.
-- Secoes principais usam 96px de espacamento vertical; mobile usa 64px.
-- Grade de categorias: 4 colunas desktop, 2 tablet/mobile.
-- Grade de produtos: 4 colunas desktop, 2 tablet, 2 mobile com cards compactos; 1 coluna apenas abaixo de 360px.
+- Container fluido `max-width: 1280px` com gutters `16px` mobile, `24px` tablet e `32px` desktop.
+- **Header editorial limpo:**
+  - Mobile (`< 768px`): Logo à esquerda; **Busca · Sacola · Menu** à direita (sem ícones coloridos de redes sociais competindo com a marca).
+  - Tablet (`768px–1023px`): Logo + links curtos visíveis (`Início`, `Catálogo`, `Semijoias`, `Dúvidas`, `Contato`) + utilitários compactos.
+  - Desktop (`≥ 1024px`): barra completa arejada.
+- **Grade responsiva:**
+  - Produtos: `2` colunas mobile, **`3` colunas tablet (`md`)**, `4` colunas desktop (`lg`).
+  - Categorias: `2` colunas mobile, `4` colunas tablet/desktop (`md`).
+- **Ordem da Homepage (Direção A):**
+  1. Barra fina de atendimento pelo WhatsApp.
+  2. Header editorial fixo (`h-16` mobile, `h-[4.5rem]` tablet, `h-20` desktop).
+  3. Hero editorial (headline serifada + itálico de encanto + CTA único + foto real do vestido enquadrada na primeira dobra mobile!).
+  4. Categorias / Cápsulas (`Vestidos`, `Alfaiataria`, `Essenciais`, `Semijoias & Acessórios`).
+  5. Favoritos da coleção (com seletor de cores em bolinhas sutis).
+  6. Destaque Editorial: **Semijoias & Detalhes** (composição assimétrica estilo revista com scroll suave).
+  7. Nossa História (*Manifesto* em composição foto ampla + texto poético).
+  8. Faixa Verde de Confiança + Jornada de Compra em 3 passos.
+  9. Cuidado & Atendimento (pronta para integrar avaliações reais do Google sem exibir placeholder cru).
+  10. FAQ Anti-objeção (acordeão limpo + Schema `FAQPage`).
+  11. Localização em Penedo + WhatsApp pré-preenchido.
+  12. Newsletter & Rodapé completo (NAP).
 
-Ordem recomendada da homepage:
+## Motion Personality — Premium / Editorial
 
-1. Barra de beneficio opcional.
-2. Cabecalho e navegacao.
-3. Hero editorial com um CTA principal.
-4. Categorias em quatro cards.
-5. Mais vendidos.
-6. Historia/manifesto em composicao imagem + texto.
-7. Faixa de beneficios e numeros de confianca.
-8. Depoimentos.
-9. Newsletter.
-10. Rodape completo.
+- **Intenção emocional:** leveza de tecido ao vento — sereno, fluido, sem pressa nem exageros.
+- **Curva assinatura:** `cubic-bezier(0.22, 1, 0.36, 1)` (GSAP: `power3.out`).
+- **Paleta de duração:** rápido `160ms` (tap/hover), padrão `420ms` (acordeão/reveals), editorial `850ms` (Hero 1x).
+- **3 camadas disciplinadas:**
+  1. **Entrada do Hero (1x no load):** texto e imagem assentam suavemente em `transform`/`opacity` sem esconder conteúdo nem travar o LCP.
+  2. **1 Momento Memorável de Scroll:** revelação editorial suave na seção *Semijoias & Detalhes* e parallax leve na imagem principal de *Nossa História* (apenas desktop/tablet, simplificado no mobile via `gsap.matchMedia()`).
+  3. **Micro-interações táteis:** hover/active sutis em botões, cards e acordeão de FAQ.
+- **Travas obrigatórias:** `useGSAP` com cleanup, apenas propriedades GPU (`transform`, `opacity`/`autoAlpha`, `clip-path`), respeito total a `prefers-reduced-motion: reduce`, zero scroll-jacking.
 
 ## Elevation & Depth
 
-O sistema e predominantemente plano. Separar superficies por contraste tonal, borda e espacamento.
-
-- Card padrao: `0 1px 2px rgba(33,30,27,.04), 0 8px 24px rgba(33,30,27,.06)`.
-- Card flutuante do hero: `0 16px 50px rgba(33,30,27,.14)`.
-- Cabecalho fixo: borda inferior `1px solid #DED6CE`; sem sombra em repouso.
-- Hover de produto: elevar imagem em `translateY(-2px)` e aumentar a sombra suavemente em 180ms.
-- Nao usar gradientes de marca; a profundidade vem da fotografia e de blocos de cor solida.
+Superfície predominantemente plana e tátil: separação por contraste tonal (`#FCFAF7` / `#FFFFFF` / `#F5F1EC`), bordas finas `#E7E0D8` e sombras suaves apenas no hover de card e no destaque flutuante do Hero.
 
 ## Shapes
 
-- Botoes e campos: pill (`{rounded.full}`).
-- Cards de produto e categoria: 12px.
-- Blocos editoriais e imagens de destaque: 18–28px.
-- Icones: traco fino de 1.5–2px, terminais arredondados, sem preenchimentos pesados.
-- Formas organicas podem aparecer atras de fotografias, mas limitadas a uma por composicao.
+- Botões, badges e campos: pill (`9999px`).
+- Cards de produto e categoria: `12px`.
+- Fotos editoriais e containers principais: `20–28px`.
+- Botão de favorito sobre foto: pill translúcido (`bg-surface/90 backdrop-blur-sm`) garantindo contraste e área de toque `44px`.
 
 ## Components
 
-### Header
-
-Logo tipografico simples, navegacao com ate cinco itens e icones de busca, conta e sacola. O item ativo recebe sublinhado de 1px em verde. No mobile, usar menu lateral e preservar busca e sacola no topo.
-
-### Hero
-
-Headline editorial de duas ou tres linhas, texto de apoio curto, um CTA principal e opcionalmente um link secundario. A fotografia deve ocupar a maior area e mostrar tecido, movimento e luz natural. Um unico card flutuante de produto e permitido, sem carrossel pesado.
-
-### Category Card
-
-Imagem em proporcao 4:5, titulo curto e link discreto. A categoria inteira e clicavel; evitar botoes repetidos em cada card.
-
-### Product Card
-
-Imagem 4:5, acao de favorito no topo direito, badge opcional no topo esquerdo, nome, avaliacao, preco e variacoes de cor. Mostrar botao de compra apenas em hover no desktop; no mobile, manter um controle compacto sempre visivel.
-
-### Trust Band
-
-Fundo `{colors.primary}`, texto branco e quatro itens: entrega, pagamento, troca e atendimento. Pode incluir uma segunda linha de metricas; manter icones simples e numeros verificaveis.
-
-### Testimonials
-
-Cards claros com nota, frase curta, nome e contexto da compra. Fotos de avatar sao opcionais e nunca devem dominar.
-
-### Newsletter
-
-Faixa em rosa argila ou marfim, titulo serifado e campo pill com botao integrado. Pedir apenas e-mail; incluir consentimento e politica de privacidade.
-
-### Motion
-
-- Duracao: 160–220ms para controles; 300–450ms para secoes.
-- Curva: `cubic-bezier(.2,.8,.2,1)`.
-- Respeitar `prefers-reduced-motion`.
-- Evitar parallax forte, carrosseis automaticos e animacoes que atrapalhem a compra.
+- **Product Card:** foto `3:4` com `object-[center_18%]` (nunca corta rostos), selo discreto no canto inferior ou topo esquerdo afastado do rosto, botão de favorito com alto contraste, bolinhas de cor, preço legível e CTA tátil `44px`.
+- **Sticky Mobile Purchase Bar (página de produto):** aparece em `< lg` ao rolar além do painel principal, com preço + botão `Adicionar` + atalho rápido para WhatsApp.
+- **Floating WhatsApp:** botão refinado em Verde Floresta (`#173E36`) com borda sutil e `safe-area-inset-bottom`, posicionado sem cobrir botões de cards.
+- **FAQ Accordion:** bordas finas horizontais, transição suave, ícone `+`/`−` girando com elegância.
 
 ## Do's and Don'ts
 
 ### Do
-
-- Usar fotografia com luz natural, tons quentes e textura real de tecido.
-- Dar prioridade visual a produto, preco e CTA.
-- Manter uma unica acao primaria por bloco.
-- Alternar secoes marfim, superficie clara e verde escuro para criar ritmo.
-- Garantir alvos de toque de pelo menos 44px e foco de teclado visivel.
-- Escrever textos proprios e usar imagens licenciadas ou produzidas para a marca.
+- Priorizar celular (`390px`) e tablet (`768px`) antes de desktop.
+- Usar imagens otimizadas em `WebP` (`hero ≤ 250KB`, cards `≤ 100KB`).
+- Colocar mensagem pré-preenchida (`?text=`) em todo link de WhatsApp.
+- Centralizar dados da loja em `src/lib/site.ts`.
 
 ### Don't
-
-- Nao copiar nomes, slogans, logotipos, fotografias ou ornamentos botanicos das referencias.
-- Nao usar rosa, verde e terracota com a mesma intensidade.
-- Nao transformar todos os controles em pills; cards continuam com raio medio.
-- Nao sobrecarregar a homepage com pop-ups, contadores ou selos promocionais.
-- Nao usar texto cinza claro em fundo creme.
-- Nao esconder preco, frete ou politica de troca atras de interacoes desnecessarias.
-
-## Responsive Behavior
-
-- Abaixo de 768px, empilhar o hero com texto primeiro e imagem depois.
-- Reduzir o card flutuante do hero a uma faixa de produto abaixo da imagem ou removê-lo.
-- Transformar navegacao em drawer; manter sacola e busca acessiveis.
-- Fazer a trust band deslizar horizontalmente apenas se todos os itens nao couberem, sem autoplay.
-- Usar `clamp()` na tipografia e preservar a hierarquia sem quebras artificiais.
-- Testar em 320px, 375px, 768px, 1024px e 1440px.
+- Não colocar ícones JPG neon de redes sociais no header mobile.
+- Não usar `text-sm` (`< 16px`) em inputs/selects no mobile (evita zoom no iOS).
+- Não exibir rótulos de *"Projeto demonstrativo"* ou caixas vazias de placeholder na vitrine.
+- Não animar todos os blocos com o mesmo fade-up nem usar scroll-jacking.
